@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — YEGA LINK LOGISTICS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+      :root {
+        --brand-blue: #081f4d;
+        --brand-blue-2: #0f2d66;
+        --brand-gold: #fdb813;
+        --brand-orange: #fb6b08;
+        --text: #172033;
+        --muted: #697386;
+        --line: rgba(8, 31, 77, 0.12);
+      }
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(253, 184, 19, 0.20), transparent 30%),
+          radial-gradient(circle at 85% 10%, rgba(251, 107, 8, 0.18), transparent 30%),
+          linear-gradient(135deg, #071735 0%, #081f4d 45%, #102f6b 100%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--text);
+      }
+      .login-shell {
+        width: min(1080px, 100%);
+        display: grid;
+        grid-template-columns: 1fr 430px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.16);
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 30px 90px rgba(0,0,0,0.30);
+        backdrop-filter: blur(18px);
+      }
+      .login-visual {
+        padding: 48px;
+        color: #fff;
+        position: relative;
+        min-height: 590px;
+      }
+      .brand-row { display: flex; align-items: center; gap: 14px; font-weight: 900; letter-spacing: .04em; }
+      .brand-mark {
+        width: 54px; height: 54px; border-radius: 16px;
+        display: grid; place-items: center;
+        background: linear-gradient(135deg, var(--brand-gold), var(--brand-orange));
+        color: #081f4d;
+        box-shadow: 0 12px 28px rgba(251,107,8,.28);
+      }
+      .brand-mark i { font-size: 24px; }
+      .login-visual h1 { font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.05; margin: 88px 0 18px; font-weight: 900; max-width: 650px; }
+      .login-visual p { color: rgba(255,255,255,.78); font-size: 1.05rem; max-width: 560px; line-height: 1.7; }
+      .feature-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
+      .feature-card { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.08); border-radius: 18px; padding: 18px; }
+      .feature-card i { color: var(--brand-gold); margin-bottom: 12px; }
+      .feature-card strong { display:block; font-size:.95rem; }
+      .feature-card span { display:block; color: rgba(255,255,255,.68); font-size:.82rem; margin-top: 4px; }
+      .login-card { background: #fff; padding: 42px; display: flex; flex-direction: column; justify-content: center; }
+      .login-header { margin-bottom: 28px; }
+      .login-header .badge { display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px; background:rgba(253,184,19,.18); color:#8a5a00; font-weight:800; font-size:.78rem; margin-bottom:14px; }
+      .login-header h2 { font-size: 2rem; font-weight: 900; margin: 0 0 8px; color: var(--brand-blue); }
+      .login-header p { color: var(--muted); margin: 0; }
+      .form-group { margin-bottom: 18px; }
+      .form-label { display:block; font-weight:800; color:#1d2b44; margin-bottom:8px; font-size:.92rem; }
+      .input-wrap { position: relative; }
+      .input-wrap i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#8a94a6; }
+      .form-input { width:100%; border:1px solid var(--line); border-radius:14px; padding:14px 14px 14px 42px; font-size:15px; outline:none; transition:.2s; }
+      .form-input:focus { border-color: var(--brand-blue); box-shadow:0 0 0 4px rgba(8,31,77,.08); }
+      .submit-btn { width:100%; border:0; border-radius:14px; padding:15px; margin-top:8px; background:linear-gradient(135deg, var(--brand-blue), var(--brand-blue-2)); color:#fff; font-weight:900; cursor:pointer; transition:.2s; box-shadow:0 14px 28px rgba(8,31,77,.18); }
+      .submit-btn:hover { transform: translateY(-1px); box-shadow:0 18px 34px rgba(8,31,77,.24); }
+      .submit-btn:disabled { opacity:.65; cursor:not-allowed; transform:none; }
+      .alert { display:none; border-radius:14px; padding:13px 14px; margin-bottom:18px; font-weight:700; font-size:.92rem; }
+      .alert-error { background:#fff1f2; color:#b91c1c; border:1px solid #fecdd3; }
+      .alert-success { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+      .helper-links { margin-top:18px; display:flex; justify-content:space-between; gap:12px; font-size:.88rem; color:var(--muted); }
+      .helper-links a { color: var(--brand-blue); font-weight:800; text-decoration:none; }
+      @media (max-width: 900px) { .login-shell { grid-template-columns:1fr; } .login-visual { min-height:auto; padding:34px; } .login-visual h1 { margin-top:44px; } .feature-strip { grid-template-columns:1fr; } .login-card { padding:34px 24px; } }
+    </style>
+    <script src="../../../assets/js/config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../../assets/js/supabase-direct.js"></script>
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="login-visual">
+        <div class="brand-row"><div class="brand-mark"><i class="fa-solid fa-truck-fast"></i></div><div>YEGA LINK<br />LOGISTICS</div></div>
+        <h1>Secure logistics control centre.</h1>
+        <p>Manage delivery bookings, shipments, tracking updates and customer operations from one professional dashboard powered by Supabase.</p>
+        <div class="feature-strip">
+          <div class="feature-card"><i class="fa-solid fa-route"></i><strong>Track routes</strong><span>Monitor active deliveries.</span></div>
+          <div class="feature-card"><i class="fa-solid fa-chart-line"></i><strong>View analytics</strong><span>Understand booking trends.</span></div>
+          <div class="feature-card"><i class="fa-solid fa-file-export"></i><strong>Export records</strong><span>Download business data.</span></div>
+        </div>
+      </section>
+      <section class="login-card">
+        <div class="login-header">
+          <div class="badge"><i class="fa-solid fa-shield-halved"></i> Admin portal</div>
+          <h2>Welcome back</h2>
+          <p>Sign in with your Supabase admin account.</p>
+        </div>
+        <div class="alert" id="alertMessage"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <div class="input-wrap"><i class="fa-regular fa-envelope"></i><input type="email" class="form-input" id="email" placeholder="admin@yegalinklogistics.com" autocomplete="email" required /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrap"><i class="fa-solid fa-lock"></i><input type="password" class="form-input" id="password" placeholder="Enter your password" autocomplete="current-password" required /></div>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn"><i class="fa-solid fa-right-to-bracket"></i> Login to dashboard</button>
+        </form>
+        <div class="helper-links"><a href="../../../index.html"><i class="fa-solid fa-arrow-left"></i> Back to website</a><span>Static Supabase build</span></div>
+      </section>
+    </main>
+    <script>
+      const form = document.getElementById('loginForm');
+      const alertDiv = document.getElementById('alertMessage');
+      const submitBtn = document.getElementById('submitBtn');
+
+      function showAlert(message, type) {
+        alertDiv.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-triangle-exclamation'}"></i> ${message}`;
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.style.display = 'block';
+      }
+
+      async function redirectIfLoggedIn() {
+        try {
+          if (!window.YegaSupabase || !window.YegaSupabase.isEnabled()) return;
+          const current = await window.YegaSupabase.getCurrentAdmin();
+          if (current) window.location.href = 'index.html';
+        } catch (error) { console.warn(error); }
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+        try {
+          if (!window.YegaSupabase || !window.YegaSupabase.isEnabled()) {
+            throw new Error('Supabase is not configured. Update assets/js/config.js with your Project URL and anon key.');
+          }
+          const result = await window.YegaSupabase.adminSignIn(email, password);
+          localStorage.setItem('adminEmail', result.admin.email);
+          localStorage.setItem('adminName', result.admin.full_name || result.admin.email);
+          localStorage.setItem('adminRole', result.admin.role || 'admin');
+          showAlert('Login successful. Redirecting to dashboard...', 'success');
+          setTimeout(() => { window.location.href = 'index.html'; }, 800);
+        } catch (error) {
+          showAlert(error.message || 'Login failed. Check your email, password and admin_users record.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Login to dashboard';
+        }
+      });
+
+      redirectIfLoggedIn();
+    </script>
+  </body>
+</html>

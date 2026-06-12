@@ -1,0 +1,325 @@
+/* ===================================
+   RESPONSIVE STYLES
+   =================================== */
+
+/* Large Desktop */
+@media (max-width: 1200px) {
+    .features-grid,
+    .coverage-grid,
+    .counter-grid,
+    .team-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablet Landscape */
+@media (max-width: 992px) {
+    .section {
+        padding: 70px 0;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 80%;
+        max-width: 320px;
+        background: var(--white);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 100px 32px 32px;
+        gap: 24px;
+        box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 999;
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu a {
+        font-size: 1.05rem;
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-floating-1,
+    .hero-floating-2 {
+        display: none;
+    }
+
+    .services-grid,
+    .timeline {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline::before {
+        display: none;
+    }
+
+    .testimonial-card {
+        flex: 0 0 calc(100% / 2 - 20px);
+    }
+
+    .about-grid,
+    .mv-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet Portrait */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .hero {
+        padding: 110px 0 50px;
+        min-height: auto;
+    }
+
+    .hero-stats {
+        gap: 24px;
+    }
+
+    .stat-number {
+        font-size: 1.8rem;
+    }
+
+    .features-grid,
+    .services-grid,
+    .coverage-grid,
+    .counter-grid,
+    .team-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .testimonial-card {
+        flex: 0 0 calc(100% - 20px);
+    }
+
+    .tracking-card {
+        padding: 24px;
+    }
+
+    .tracking-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tracking-progress {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .tracking-progress::before,
+    .tracking-progress::after {
+        display: none;
+    }
+
+    .progress-step {
+        flex: 0 0 calc(50% - 6px);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .form-card {
+        padding: 28px 20px;
+    }
+
+    .page-banner {
+        padding: 130px 0 60px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .container {
+        padding: 0 18px;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-header {
+        margin-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-stats {
+        gap: 16px;
+        justify-content: space-between;
+    }
+
+    .stat-number {
+        font-size: 1.6rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    .features-grid,
+    .services-grid,
+    .coverage-grid,
+    .counter-grid,
+    .team-grid,
+    .benefits-grid,
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card,
+    .service-card {
+        padding-bottom: 24px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .footer-col h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-links a:hover {
+        transform: none;
+    }
+
+    .contact-item,
+    .social-links {
+        justify-content: center;
+    }
+
+    .modal {
+        padding: 32px 24px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .modal-buttons .btn {
+        width: 100%;
+    }
+
+    .tracking-form {
+        flex-direction: column;
+    }
+
+    .tracking-form .btn {
+        width: 100%;
+    }
+
+    .form-radio-group {
+        flex-direction: column;
+    }
+
+    .form-radio {
+        min-width: auto;
+    }
+
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .counter-item .counter-number {
+        font-size: 2.4rem;
+    }
+
+    .progress-step {
+        flex: 0 0 100%;
+    }
+
+    .nav {
+        padding: 14px 18px;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2rem;
+    }
+}
+
+/* Very Small */
+@media (max-width: 380px) {
+    .hero-stats {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
